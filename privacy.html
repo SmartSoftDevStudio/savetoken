@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy — SaveToken AI</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,6 88.1,28 88.1,72 50,94 11.9,72 11.9,28' fill='%23042013' stroke='%2300FF88' stroke-width='7' stroke-linejoin='round'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-family='Consolas, monospace' font-weight='900' font-size='50' fill='%2300FF88'%3E$%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{--bg:#0b0e17;--card:rgba(20,25,38,.86);--border:#232c42;--primary:#00e5ff;--text:#f1f5f9;--muted:#94a3b8}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+    #net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+    .wrapper{max-width:760px;margin:40px auto;padding:0 20px}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+    .brand{font-size:18px;font-weight:800;color:#fff;text-decoration:none}
+    .brand span{color:var(--primary)}
+    .lang-toggle{background:#161d2b;border:1px solid var(--border);color:var(--text);font-size:14px;font-weight:700;padding:4px 10px;border-radius:6px;cursor:pointer;display:flex;gap:6px}
+    .lang-toggle span.active{color:var(--primary);text-decoration:underline}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px}
+    h1{font-size:26px;margin-bottom:6px}
+    h2{font-size:16px;margin:22px 0 6px;color:#fff}
+    p,li{font-size:14px;color:#cbd5e1}
+    ul{padding-left:20px;margin-top:4px}
+    a{color:var(--primary)}
+    .upd{color:var(--muted);font-size:14px;margin-bottom:10px}
+    [data-l]{display:none}
+    body.en [data-l="en"],body.it [data-l="it"]{display:block}
+  </style>
+</head>
+<body class="en">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrapper">
+    <header>
+      <a href="index.html" class="brand">SaveToken <span>AI</span></a>
+      <button class="lang-toggle" onclick="setL(document.body.className==='en'?'it':'en')"><span id="lang-en" class="active">EN</span> | <span id="lang-it">IT</span></button>
+    </header>
+
+    <div class="card">
+      <!-- ITALIANO -->
+      <div data-l="it">
+        <h1>Informativa sulla privacy</h1>
+        <p class="upd">Ultimo aggiornamento: 11 dicembre 2026</p>
+
+        <h2>Titolare del trattamento</h2>
+        <p>SmartSoft Dev Studio (progetto indipendente). Contatto: <a href="mailto:smartsoft.dev.studio@gmail.com">smartsoft.dev.studio@gmail.com</a></p>
+
+        <h2>Cosa raccolgo, perché e su quale base</h2>
+        <p>Raccolgo dati solo se mi scrivi per richiedere una chiave di licenza: indirizzo email, ID Installazione (e, se lo indichi, ID del secondo PC ed editor usato) e il contenuto del messaggio. Li uso per risponderti e inviarti la chiave. Base giuridica: richiesta dell'interessato / misure precontrattuali (art. 6.1.b GDPR). Il conferimento è facoltativo, ma senza questi dati non posso emettere la chiave.</p>
+        <p style="margin-top:6px">Il programma SaveToken funziona offline e non invia dati a me. Questo sito non usa cookie, strumenti di analisi o risorse di terze parti e non profila i visitatori.</p>
+
+        <h2>Dati tecnici e preferenza lingua</h2>
+        <p>Il sito è ospitato su GitHub Pages: il fornitore può registrare dati tecnici di connessione (es. indirizzo IP) nei propri log. La scelta della lingua è salvata solo nel tuo browser (localStorage) e non viene inviata a nessuno.</p>
+
+        <h2>Destinatari e trasferimenti</h2>
+        <p>I dati non sono venduti né ceduti. Passano per i servizi che uso: Google (Gmail) per la posta e GitHub per l'hosting del sito e dei download. Questi fornitori possono trattare dati fuori dallo Spazio economico europeo (in particolare negli USA), secondo le garanzie previste dai rispettivi contratti e dalle loro informative.</p>
+
+        <h2>Conservazione</h2>
+        <p>Conservo le email e i dati della richiesta per il tempo necessario a gestirla e comunque non oltre 12 mesi dall'ultima comunicazione, salvo obblighi di legge.</p>
+
+        <h2>I tuoi diritti</h2>
+        <p>Puoi chiedere accesso, rettifica, cancellazione, limitazione, opposizione e portabilità (artt. 15-22 GDPR) scrivendo al contatto sopra. Hai diritto di proporre reclamo al Garante per la protezione dei dati personali.</p>
+      </div>
+
+      <!-- ENGLISH -->
+      <div data-l="en">
+        <h1>Privacy notice</h1>
+        <p class="upd">Last updated: 11 December 2026</p>
+
+        <h2>Data controller</h2>
+        <p>SmartSoft Dev Studio (independent project). Contact: <a href="mailto:smartsoft.dev.studio@gmail.com">smartsoft.dev.studio@gmail.com</a></p>
+
+        <h2>What I collect, why and legal basis</h2>
+        <p>I collect data only if you email me to request a license key: email address, Installation ID (and, if you provide them, second PC ID and editor used) and the content of your message. I use them to reply and send you the key. Legal basis: your request / pre-contractual steps (Art. 6(1)(b) GDPR). Providing data is optional, but without it I cannot issue a key.</p>
+        <p style="margin-top:6px">The SaveToken app works offline and sends no data to me. This site uses no cookies, analytics or third-party resources, and does not profile visitors.</p>
+
+        <h2>Technical data and language preference</h2>
+        <p>The site is hosted on GitHub Pages: the provider may log technical connection data (e.g. IP address). Your language choice is stored only in your browser (localStorage) and is not sent to anyone.</p>
+
+        <h2>Recipients and transfers</h2>
+        <p>Data is not sold or shared. It passes through the services I use: Google (Gmail) for email and GitHub for site and download hosting. These providers may process data outside the European Economic Area (notably the USA), under the safeguards in their own contracts and notices.</p>
+
+        <h2>Retention</h2>
+        <p>I keep emails and request data for as long as needed to handle the request, and in any case no longer than 12 months after the last communication, unless the law requires otherwise.</p>
+
+        <h2>Your rights</h2>
+        <p>You may request access, rectification, erasure, restriction, objection and portability (Arts. 15-22 GDPR) by writing to the contact above. You may lodge a complaint with the Italian Data Protection Authority or your local authority.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setL(l){
+      document.body.className=l; document.documentElement.lang=l;
+      try{localStorage.setItem('savetoken_lang',l);}catch(e){}
+      document.getElementById('lang-en').classList.toggle('active',l==='en');
+      document.getElementById('lang-it').classList.toggle('active',l==='it');
+    }
+    var s=null; try{s=localStorage.getItem('savetoken_lang');}catch(e){}
+    setL(s==='it'||s==='en'?s:((navigator.language||'').toLowerCase().indexOf('it')===0?'it':'en'));
+  </script>
+  <script src="net.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a free key — SaveToken AI</title>
+  <meta name="description" content="Request a free SaveToken license key by email.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,6 88.1,28 88.1,72 50,94 11.9,72 11.9,28' fill='%23042013' stroke='%2300FF88' stroke-width='7' stroke-linejoin='round'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-family='Consolas, monospace' font-weight='900' font-size='50' fill='%2300FF88'%3E$%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{--bg:#0b0e17;--card:rgba(20,25,38,.82);--border:#232c42;--primary:#00e5ff;--green:#00ff88;--text:#f1f5f9;--muted:#94a3b8;--dim:#64748b}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between}
+    #net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+    .wrapper{max-width:720px;margin:40px auto;padding:0 20px;width:100%}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+    .brand{font-size:18px;font-weight:800;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+    .brand span{color:var(--primary)}
+    .lang-toggle{background:#161d2b;border:1px solid var(--border);color:var(--text);font-size:14px;font-weight:700;padding:4px 10px;border-radius:6px;cursor:pointer;display:flex;gap:6px}
+    .lang-toggle span.active{color:var(--primary);text-decoration:underline}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:36px 32px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+    h1{font-size:26px;font-weight:800;margin-bottom:8px;letter-spacing:-.5px}
+    .subtitle{color:var(--muted);font-size:14.5px;margin-bottom:24px}
+    .fields{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+    .group{display:flex;flex-direction:column;gap:6px}
+    label{font-size:14px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+    input{width:100%;background:#0d121c;border:1px solid #28334a;color:var(--text);font-family:inherit;font-size:14.5px;padding:11px 14px;border-radius:8px;outline:none}
+    input.mono{font-family:Consolas,monospace;color:var(--primary);font-weight:700}
+    input:focus{border-color:var(--primary)}
+    .status{font-size:14px;color:var(--dim)}
+    .btn{display:block;width:100%;text-align:center;background:var(--green);color:#050b14;font-size:15.5px;font-weight:800;padding:15px;border-radius:10px;border:none;cursor:pointer;text-decoration:none}
+    .btn:hover{background:#34ffa0}
+    .alt{margin-top:16px;background:rgba(9,12,19,.8);border:1px dashed #28334a;border-radius:10px;padding:14px 16px;font-size:14px;color:var(--muted)}
+    .alt a{color:var(--primary);font-weight:700;font-family:Consolas,monospace;text-decoration:underline}
+    .alt a:hover{color:#fff}
+    .steps{margin-top:22px;background:rgba(9,12,19,.8);border-radius:10px;padding:18px 20px;font-size:14px;color:var(--muted)}
+    .steps h4{font-size:13.5px;color:#fff;margin-bottom:8px}
+    .steps ol{padding-left:20px}
+    .note{margin-top:16px;font-size:14px;color:var(--dim)}
+    .note a,footer a{color:var(--muted)}
+    footer{border-top:1px solid var(--border);padding:24px 0;text-align:center;font-size:14px;color:var(--dim)}
+    footer a{text-decoration:none}
+    footer a:hover{color:var(--primary)}
+  </style>
+</head>
+<body>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrapper">
+    <header>
+      <a href="index.html" class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><polygon points="50,6 88.1,28 88.1,72 50,94 11.9,72 11.9,28" fill="#042013" stroke="#00FF88" stroke-width="7" stroke-linejoin="round"/><text x="50" y="63" text-anchor="middle" font-family="Consolas, monospace" font-weight="900" font-size="50" fill="#00FF88">$</text></svg>
+        SaveToken <span>AI</span>
+      </a>
+      <button class="lang-toggle" onclick="toggleLanguage()" title="Switch Language"><span id="lang-en" class="active">EN</span> | <span id="lang-it">IT</span></button>
+    </header>
+
+    <div class="card">
+      <h1 data-i18n="title">Request a free key</h1>
+      <p class="subtitle" data-i18n="subtitle">The app works free for 7 days. For longer use, I send free license keys by email, on request.</p>
+
+      <div class="fields">
+        <div class="group">
+          <label for="hwid" data-i18n="lbl_hwid">Installation ID *</label>
+          <input type="text" id="hwid" class="mono" placeholder="SAVETOKEN-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+          <div class="status" id="status"></div>
+        </div>
+        <div class="group">
+          <label for="hwid2" data-i18n="lbl_hwid2">Second PC ID (optional)</label>
+          <input type="text" id="hwid2" class="mono" placeholder="SAVETOKEN-YYYY-YYYY-YYYY" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="group">
+          <label for="ide" data-i18n="lbl_ide">Editor / IDE used (optional)</label>
+          <input type="text" id="ide" data-i18n-ph="ph_ide" placeholder="e.g. Cline, VS Code, Antigravity, OpenCode">
+        </div>
+      </div>
+
+      <a id="mailto-link" class="btn" href="mailto:smartsoft.dev.studio@gmail.com" data-i18n="btn">✉ Open email with my request</a>
+
+      <div class="alt">
+        <span data-i18n="alt">No email app opens? Write to</span> <a href="mailto:smartsoft.dev.studio@gmail.com">smartsoft.dev.studio@gmail.com</a> <span data-i18n="alt2">and include your Installation ID. Nothing is sent from this page: the email goes from your own mail account.</span>
+      </div>
+
+      <div class="steps">
+        <h4 data-i18n="guide_title">How it works:</h4>
+        <ol>
+          <li data-i18n="g1">Copy your Installation ID from the SaveToken window.</li>
+          <li data-i18n="g2">Send the email: you receive a license key by email.</li>
+          <li data-i18n="g3">Open SaveToken ➔ <strong>[Settings]</strong> ➔ <strong>[Renew / Change Key]</strong> ➔ paste the key ➔ <strong>[Verify &amp; Unlock]</strong>.</li>
+        </ol>
+      </div>
+      <p class="note"><span data-i18n="privacy_pre">By writing you agree to the processing described in the</span> <a href="privacy.html" data-i18n="privacy_link">privacy notice</a>.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrapper" style="margin:0 auto;padding:0 20px">
+      <p>&copy; 2026 SmartSoft Dev Studio &bull; <a href="privacy.html" data-i18n="f_priv">Privacy</a> &bull; <a href="index.html">Home</a></p>
+    </div>
+  </footer>
+
+  <script>
+    var MAIL = 'smartsoft.dev.studio' + '@' + 'gmail.com';
+    var i18n = {
+      en: {
+        title: "Request a free key",
+        subtitle: "The app works free for 7 days. For longer use, I send free license keys by email, on request.",
+        lbl_hwid: "Installation ID *", lbl_hwid2: "Second PC ID (optional)", lbl_ide: "Editor / IDE used (optional)",
+        ph_ide: "e.g. Cline, VS Code, Antigravity, OpenCode",
+        btn: "✉ Open email with my request",
+        alt: "No email app opens? Write to",
+        alt2: "and include your Installation ID. Nothing is sent from this page: the email goes from your own mail account.",
+        guide_title: "How it works:",
+        g1: "Copy your Installation ID from the SaveToken window.",
+        g2: "Send the email: you receive a license key by email.",
+        g3: "Open SaveToken ➔ <strong>[Settings]</strong> ➔ <strong>[Renew / Change Key]</strong> ➔ paste the key ➔ <strong>[Verify &amp; Unlock]</strong>.",
+        privacy_pre: "By writing you agree to the processing described in the", privacy_link: "privacy notice", f_priv: "Privacy",
+        s_empty: "Enter the Installation ID shown in SaveToken.", s_ok: "✓ Valid format.", s_bad: "⚠ Check the format: <APP>-XXXX-XXXX-XXXX",
+        subj: "SaveToken - Free key request",
+        body: function(a,b,c){return "Hi,\n\nI would like to request a free SaveToken key.\n\nInstallation ID: "+(a||"<PASTE YOUR ID HERE>")+"\nSecond PC ID: "+b+"\nEditor used: "+c+"\n";}
+      },
+      it: {
+        title: "Richiedi una chiave gratuita",
+        subtitle: "L'app funziona gratis per 7 giorni. Per un uso più lungo invio chiavi di licenza gratuite via email, su richiesta.",
+        lbl_hwid: "ID Installazione *", lbl_hwid2: "ID del secondo PC (facoltativo)", lbl_ide: "Editor / IDE utilizzato (facoltativo)",
+        ph_ide: "es. Cline, VS Code, Antigravity, OpenCode",
+        btn: "✉ Apri l'email con la mia richiesta",
+        alt: "Non si apre nessun programma di posta? Scrivi a",
+        alt2: "indicando il tuo ID Installazione. Da questa pagina non parte nulla: l'email parte dal tuo account di posta.",
+        guide_title: "Come funziona:",
+        g1: "Copia l'ID Installazione dalla finestra di SaveToken.",
+        g2: "Invia l'email: ricevi una chiave di licenza via email.",
+        g3: "Apri SaveToken ➔ <strong>[Impostazioni]</strong> ➔ <strong>[Rinnova / Cambia Chiave]</strong> ➔ incolla la chiave ➔ <strong>[Verifica e Sblocca]</strong>.",
+        privacy_pre: "Scrivendo accetti il trattamento descritto nell'", privacy_link: "informativa privacy", f_priv: "Privacy",
+        s_empty: "Inserisci l'ID Installazione mostrato in SaveToken.", s_ok: "✓ Formato valido.", s_bad: "⚠ Verifica il formato: <APP>-XXXX-XXXX-XXXX",
+        subj: "SaveToken - Richiesta chiave gratuita",
+        body: function(a,b,c){return "Ciao,\n\nvorrei richiedere una chiave gratuita per SaveToken.\n\nID Installazione: "+(a||"<INSERISCI QUI IL TUO ID>")+"\nID secondo PC: "+b+"\nEditor usato: "+c+"\n";}
+      }
+    };
+    var lang = 'en';
+    var RX = /^([A-Za-z0-9_]+)-([A-Za-z0-9]{4})-([A-Za-z0-9]{4})-([A-Za-z0-9]{4})$/;
+    function $(id){return document.getElementById(id);}
+    function update(){
+      var a=$('hwid').value.trim().toUpperCase(), b=$('hwid2').value.trim().toUpperCase(), c=$('ide').value.trim();
+      var st=$('status'), t=i18n[lang];
+      if(!a){st.textContent=t.s_empty;st.style.color='';}
+      else if(RX.test(a)){st.textContent=t.s_ok;st.style.color='#a6e3a1';}
+      else{st.textContent=t.s_bad;st.style.color='#f87171';}
+      $('mailto-link').href='mailto:'+MAIL+'?subject='+encodeURIComponent(t.subj)+'&body='+encodeURIComponent(t.body(a,b,c));
+    }
+    function setLanguage(l){
+      lang=l; try{localStorage.setItem('savetoken_lang',l);}catch(e){}
+      document.documentElement.lang=l;
+      document.querySelectorAll('[data-i18n]').forEach(function(el){var v=i18n[l][el.getAttribute('data-i18n')]; if(v) el.innerHTML=v;});
+      document.querySelectorAll('[data-i18n-ph]').forEach(function(el){var v=i18n[l][el.getAttribute('data-i18n-ph')]; if(v) el.placeholder=v;});
+      $('lang-en').classList.toggle('active',l==='en'); $('lang-it').classList.toggle('active',l==='it');
+      update();
+    }
+    function toggleLanguage(){setLanguage(lang==='en'?'it':'en');}
+    document.addEventListener('DOMContentLoaded',function(){
+      var p=new URLSearchParams(location.search), id=(p.get('id')||p.get('hwid')||'').trim().toUpperCase();
+      if(id) $('hwid').value=id;
+      ['hwid','hwid2','ide'].forEach(function(i){$(i).addEventListener('input',update);});
+      var s=null; try{s=localStorage.getItem('savetoken_lang');}catch(e){}
+      setLanguage(s==='it'||s==='en'?s:((navigator.language||'').toLowerCase().indexOf('it')===0?'it':'en'));
+    });
+  </script>
+  <script src="net.js" defer></script>
+</body>
+</html>

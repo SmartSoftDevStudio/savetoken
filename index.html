@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaveToken AI — Universal AI Token Optimizer for Developers</title>
+  <meta name="description" content="Cut AI token costs by up to 80%. Local proxy, real-time structural code map, and terminal filters for Cline Desktop, Cline Extension, Antigravity, Visual Studio Code, OpenCode, and dozens of other compatible IDEs & extensions">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,6 88.1,28 88.1,72 50,94 11.9,72 11.9,28' fill='%23042013' stroke='%2300FF88' stroke-width='7' stroke-linejoin='round'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-family='Consolas, monospace' font-weight='900' font-size='50' fill='%2300FF88'%3E$%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0a0d14;
+      --card-bg: #121722;
+      --card-border: #21293a;
+      --card-hover: #29344b;
+      --primary: #00e5ff;
+      --primary-hover: #38bdf8;
+      --accent-green: #a6e3a1;
+      --accent-purple: #cba6f7;
+      --accent-yellow: #f9e2af;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--card-border);
+      position: sticky;
+      top: 0;
+      background: rgba(10, 13, 20, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+    }
+    .brand span { color: var(--primary); }
+    .brand-sub {
+      font-size: 13.5px;
+      background: #1c2333;
+      color: var(--accent-green);
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+      border: 1px solid #2e3b56;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--primary); }
+    .lang-toggle {
+      background: #161d2b;
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .lang-toggle:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .lang-toggle span.active {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 70px 0 50px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    h1 {
+      font-size: 46px;
+      font-weight: 850;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+    h1 .grad {
+      background: linear-gradient(135deg, #00e5ff 0%, #a6e3a1 50%, #cba6f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 760px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #050b14;
+      box-shadow: 0 0 25px rgba(0, 229, 255, 0.3);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 0 35px rgba(0, 229, 255, 0.45);
+    }
+    .btn-secondary {
+      background: #161d2b;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      background: #1c2538;
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.15);
+    }
+    .btn-disabled {
+      background: #161d2b;
+      color: #94a3b8;
+      border: 1px solid var(--card-border);
+      cursor: default;
+    }
+    .hero-subtext {
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+
+    /* Comparison Section: Snowball Effect */
+    .section {
+      padding: 38px 0 56px;
+      border-top: 1px solid var(--card-border);
+      scroll-margin-top: 70px;
+    }
+    .section-title {
+      font-size: 30px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 40px;
+      font-size: 15px;
+    }
+    .snowball-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+    @media (max-width: 768px) {
+      .snowball-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 32px; }
+    }
+    .snowball-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 30px;
+      position: relative;
+    }
+    .snowball-card.bad {
+      border-color: rgba(239, 68, 68, 0.35);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.05) 0%, rgba(18, 23, 34, 0.9) 100%);
+    }
+    .snowball-card.good {
+      border-color: rgba(0, 229, 255, 0.4);
+      background: linear-gradient(180deg, rgba(0, 229, 255, 0.06) 0%, rgba(18, 23, 34, 0.9) 100%);
+    }
+    .card-badge {
+      display: inline-block;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+    .bad .card-badge { background: #3b181e; color: #f87171; }
+    .good .card-badge { background: #0c333b; color: #38bdf8; }
+    .snowball-card h3 {
+      font-size: 20px;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    .timeline {
+      list-style: none;
+      margin-top: 16px;
+    }
+    .timeline li {
+      font-size: 13.5px;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .timeline li:last-child {
+      border-bottom: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding-top: 16px;
+    }
+    .bad .timeline li:last-child { color: #f87171; }
+    .good .timeline li:last-child { color: var(--accent-green); }
+
+    /* Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .pillar-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.2s;
+    }
+    .pillar-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+    }
+    .pillar-icon {
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+    .pillar-card h4 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .pillar-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 26px;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: #050b14;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .step-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .code-box {
+      background: #06080d;
+      border: 1px solid #1a2233;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--primary);
+      margin-top: 10px;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    /* Warning callout for SmartScreen */
+    .callout-box {
+      background: rgba(249, 226, 175, 0.05);
+      border: 1px solid rgba(249, 226, 175, 0.25);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-top: 24px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .callout-icon { font-size: 22px; flex-shrink: 0; }
+    .callout-content { font-size: 14px; color: #cbd5e1; line-height: 1.5; }
+    .callout-content strong { color: var(--accent-yellow); }
+
+    /* Pricing Card */
+    .pricing-card {
+      max-width: 520px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #161c29 0%, #0f131c 100%);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 36px 32px;
+      text-align: center;
+      box-shadow: 0 15px 50px rgba(0, 229, 255, 0.15);
+    }
+    .price-tag {
+      font-size: 36px;
+      font-weight: 900;
+      color: #fff;
+      margin: 12px 0 6px;
+      letter-spacing: -1px;
+    }
+    .price-strike {
+      font-size: 20px;
+      color: var(--text-dim);
+      text-decoration: line-through;
+      margin-right: 8px;
+      font-weight: 500;
+    }
+    .price-sub {
+      color: var(--accent-green);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    .features-list {
+      list-style: none;
+      text-align: left;
+      margin: 24px 0 30px;
+      font-size: 14px;
+    }
+    .features-list li {
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+    }
+    .features-list li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 40px 0;
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--primary); }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 10px;
+    }
+    #net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+    .pillar-card,.step-card{background:rgba(18,23,34,.68)}
+  </style>
+</head>
+<body>
+  <canvas id="net" aria-hidden="true"></canvas>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" style="display:inline-block; vertical-align:middle; flex-shrink:0;">
+          <polygon points="50,6 88.1,28 88.1,72 50,94 11.9,72 11.9,28" fill="#042013" stroke="#00FF88" stroke-width="7" stroke-linejoin="round"/>
+          <text x="50" y="63" text-anchor="middle" font-family="'Consolas', monospace" font-weight="900" font-size="50" fill="#00FF88">$</text>
+        </svg>
+        SaveToken <span>AI</span>
+      </a>
+      <nav>
+        <a href="#snowball" data-i18n="nav_snowball">Snowball Effect</a>
+        <a href="#pillars" data-i18n="nav_pillars">Architecture</a>
+        <a href="#quickstart" data-i18n="nav_quickstart">Quick Start</a>
+        <a href="key.html" data-i18n="nav_license">License</a>
+        <a href="https://github.com/SmartSoftDevStudio/savetoken" target="_blank" rel="noopener">GitHub</a>
+        <button class="lang-toggle" onclick="toggleLanguage()" title="Switch Language">
+          <span id="lang-en" class="active">EN</span> | <span id="lang-it">IT</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="pill" data-i18n="hero_pill">🛡️ Universal AI Token Optimizer • Offline & Safe</div>
+      <h1 data-i18n="hero_title">Stop the <span class="grad">Token Snowball</span> in AI Coding</h1>
+      <p class="hero-desc" data-i18n="hero_desc">
+        AI coding assistants read entire files blindly, ballooning context history and inflating API costs by 500%. SaveToken runs locally on your PC, intercepting queries for Cline Desktop, Cline Extension, Antigravity, Visual Studio Code, OpenCode, and dozens of other compatible IDEs & extensions through an intelligent proxy, live structural code map, and terminal filters.
+      </p>
+
+      <div class="cta-group">
+        <a href="https://github.com/SmartSoftDevStudio/savetoken/releases/latest" class="btn btn-secondary" data-i18n="btn_download_win">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#38BDF8" aria-hidden="true" style="flex-shrink:0;"><path d="M3 4.5L11 3.3V11.2H3V4.5ZM12.2 3.1L21 1.8V11.2H12.2V3.1ZM3 12.4H11V20.5L3 19.3V12.4ZM12.2 12.4H21V22.2L12.2 20.8V12.4Z"/></svg> Download for Windows (.exe)
+        </a>
+        <span class="btn btn-disabled" aria-disabled="true" data-i18n="btn_download_linux">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="vertical-align:-3px; margin-right:6px;" xmlns="http://www.w3.org/2000/svg"><path d="M7.8 10.2C5.2 11.2 3.2 13.8 2.8 16.2C2.6 17.2 3.5 17.6 4.4 16.8C5.6 15.8 6.8 14.3 7.6 13Z" fill="#F8FAFC"/><path d="M16.2 10.2C18.8 11.2 20.8 13.8 21.2 16.2C21.4 17.2 20.5 17.6 19.6 16.8C18.4 15.8 17.2 14.3 16.4 13Z" fill="#F8FAFC"/><path d="M12 2C9.6 2 8.2 3.8 8.2 6.5C8.2 8.4 6.8 11 6.8 14.5C6.8 17.8 8.6 20 12 20C15.4 20 17.2 17.8 17.2 14.5C17.2 11 15.8 8.4 15.8 6.5C15.8 3.8 14.4 2 12 2Z" fill="#94A3B8"/><path d="M12 9.5C9.9 9.5 8.7 11.8 8.7 15C8.7 17.8 9.9 19.5 12 19.5C14.1 19.5 15.3 17.8 15.3 15C15.3 11.8 14.1 9.5 12 9.5Z" fill="#FFFFFF"/><circle cx="10.6" cy="6" r="1.1" fill="#0F172A"/><circle cx="13.4" cy="6" r="1.1" fill="#0F172A"/><path d="M10.1 7.8L12 9.4L13.9 7.8C13.2 7.3 10.8 7.3 10.1 7.8Z" fill="#F59E0B"/><ellipse cx="9.2" cy="20.4" rx="2.3" ry="1.2" fill="#F59E0B"/><ellipse cx="14.8" cy="20.4" rx="2.3" ry="1.2" fill="#F59E0B"/></svg> Linux Ubuntu (Coming Soon)
+        </span>
+        <a href="key.html" class="btn btn-secondary" data-i18n="btn_buy_top">
+          🔑 Request a free key
+        </a>
+      </div>
+      <div class="hero-subtext" data-i18n="hero_subtext">
+        7-Day Full Free Trial included • Windows v1.0.0 Live • Linux Coming Soon • 100% Offline
+      </div>
+    </div>
+  </section>
+
+  <!-- Snowball Effect Section -->
+  <section id="snowball" class="section">
+    <div class="container">
+      <h2 class="section-title" data-i18n="snow_title">The "Token Snowball Effect" Explained</h2>
+      <p class="section-subtitle" data-i18n="snow_subtitle">
+        Why small tasks end up costing thousands of tokens on codebases with more than 10-20 files.
+      </p>
+
+      <div class="snowball-grid">
+        <!-- Bad -->
+        <div class="snowball-card bad">
+          <span class="card-badge" data-i18n="bad_badge">WITHOUT SAVETOKEN (BLIND SEARCH)</span>
+          <h3 data-i18n="bad_h3">Accumulative Context Explosion</h3>
+          <p style="font-size:13.5px; color:#cbd5e1;" data-i18n="bad_p">
+            The AI agent executes wide grep/ls commands, reading 4-5 full files (60,000 to 100,000 tokens) in turn 1. Those tokens stay in the chat transcript. Turn 2 resends all 80k tokens. By turn 8, over 500k tokens are billed and the model suffers attention dilution ("Lost in the Middle").
+          </p>
+          <ul class="timeline">
+            <li><span data-i18n="t_turn1">Turn 1 (5 full files read):</span> <span>85,000 tokens</span></li>
+            <li><span data-i18n="t_turn2">Turn 2 (History repeated):</span> <span>92,000 tokens</span></li>
+            <li><span data-i18n="t_turn5">Turn 5 (Accumulated history):</span> <span>135,000 tokens</span></li>
+            <li><span data-i18n="t_total_bad">Total Session Cost:</span> <span>~520,000 tokens (€2.50+)</span></li>
+          </ul>
+        </div>
+
+        <!-- Good -->
+        <div class="snowball-card good">
+          <span class="card-badge" data-i18n="good_badge">WITH SAVETOKEN ACTIVE</span>
+          <h3 data-i18n="good_h3">Surgical Code Targeting</h3>
+          <p style="font-size:13.5px; color:#cbd5e1;" data-i18n="good_p">
+            The AI queries the real-time local code map (<0.1s). It discovers the exact symbol line numbers (e.g. L137, L160). It reads ONLY 40 lines around the target. Context history stays microscopic (<12,000 tokens), API streaming latency drops to instant, and hallucinations are mathematically minimized.
+          </p>
+          <ul class="timeline">
+            <li><span data-i18n="t_turn1_good">Turn 1 (Code map lookup + 40 lines):</span> <span>4,200 tokens</span></li>
+            <li><span data-i18n="t_turn2_good">Turn 2 (Targeted patch):</span> <span>5,500 tokens</span></li>
+            <li><span data-i18n="t_turn5_good">Turn 5 (Compact transcript):</span> <span>8,900 tokens</span></li>
+            <li><span data-i18n="t_total_good">Total Session Cost:</span> <span>~48,000 tokens (85% SAVED)</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Pillars Section -->
+  <section id="pillars" class="section">
+    <div class="container">
+      <h2 class="section-title" data-i18n="pillars_title">The 4 Pillars of SaveToken</h2>
+      <p class="section-subtitle" data-i18n="pillars_subtitle">
+        SaveToken is modular: it automatically activates every optimization layer supported by your editor (context compression, real-time project map, terminal output filter, and safety guardrails). Most savings happen upstream across all supported IDEs, while the local proxy compresses traffic on OpenAI-compatible (/v1) clients.
+      </p>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg></div>
+          <h4 data-i18n="p1_title">1. Local Proxy & Lossless Compression</h4>
+          <p data-i18n="p1_desc">
+            Standard OpenAI-compatible (/v1) endpoint on port 8786 with context compression for editors supporting custom API endpoints (e.g. Cline Desktop, Cline Extension, Visual Studio Code, OpenCode, and other compatible clients).
+          </p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">🛡️</div>
+          <h4 data-i18n="p2_title">2. Terminal Output Filter</h4>
+          <p data-i18n="p2_desc">
+            Intercepts bash and PowerShell execution. Strips redundant terminal outputs before they poison the chat transcript, saving up to 70% on tool calls.
+          </p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">🔒</div>
+          <h4 data-i18n="p3_title">3. Active AI Direction & Workspace Guardian</h4>
+          <p data-i18n="p3_desc">
+            Directs the AI along strict execution rails before prompts are built: forbids blind full-file reads, enforces surgical line-range inspections, stops repetitive tool loops, and blocks destructive file wipes.
+          </p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">🗺️</div>
+          <h4 data-i18n="p4_title">4. Real-Time Structural Code Map</h4>
+          <p data-i18n="p4_desc">
+            Maintains a real-time structural map of classes, functions, and cross-references. Updates instantly on file save with intelligent debounce.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Start & SmartScreen -->
+  <section id="quickstart" class="section">
+    <div class="container">
+      <h2 class="section-title" data-i18n="quick_title">Quick Start in 3 Steps</h2>
+      <p class="section-subtitle" data-i18n="quick_subtitle">
+        Zero complex dependencies. Works alongside your existing developer tools.
+      </p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4 data-i18n="step1_title">Download & Launch</h4>
+          <p data-i18n="step1_desc">Run SaveToken. Zero installation needed. The app minimizes to your system tray.</p>
+          <div class="code-box" data-i18n="step1_code">SaveToken.exe (Windows)<br>Linux Ubuntu (Coming Soon)</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4 data-i18n="step2_title">Select Workspace</h4>
+          <p data-i18n="step2_desc">Choose your project folder in the dashboard. SaveToken sets up the code map and editor integration automatically.</p>
+          <div class="code-box" data-i18n="step2_code">Dashboard ➔ Select Folder (Auto-Detect)</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4 data-i18n="step3_title">Point Your IDE</h4>
+          <p data-i18n="step3_desc">In editors that support a custom OpenAI-compatible Base URL (e.g. Cline Desktop, Cline Extension, Visual Studio Code, OpenCode...), set the Base URL to SaveToken:</p>
+          <div class="code-box">http://127.0.0.1:8786/v1</div>
+        </div>
+      </div>
+
+      <!-- SmartScreen / Ubuntu notes -->
+      <div class="callout-box">
+        <div class="callout-icon">💡</div>
+        <div class="callout-content">
+          <strong data-i18n="notice_title">First-run notes:</strong><br>
+          <span data-i18n="notice_win">• <strong>Windows SmartScreen:</strong> As an independent standalone utility without a costly corporate EV certificate, Windows may show <em>"Windows protected your PC"</em>. Click <strong>"More info" ➔ "Run anyway"</strong>.</span><br>
+          <span data-i18n="notice_linux">• <strong>Linux Ubuntu:</strong> Native standalone build is currently in final testing (<em>Coming Soon</em>).</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p data-i18n="footer_copy">&copy; 2026 SmartSoft Dev Studio &bull; Independent Software Project &bull; Support: <a href="mailto:smartsoft.dev.studio@gmail.com">smartsoft.dev.studio@gmail.com</a></p>
+      <div class="footer-links">
+        <a href="https://github.com/SmartSoftDevStudio/savetoken" target="_blank" rel="noopener">GitHub</a>
+        <a href="key.html" data-i18n="f_buy">Request free key</a>
+        <a href="privacy.html" data-i18n="f_privacy">Privacy</a>
+        <a href="https://smartsoftdevstudio.github.io/savetoken/" data-i18n="f_website">Official Site</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const i18n = {
+      en: {
+        nav_snowball: "Snowball Effect",
+        nav_pillars: "Architecture",
+        nav_quickstart: "Quick Start",
+        nav_license: "License",
+        hero_pill: "🛡️ Universal AI Token Optimizer • Offline & Safe",
+        hero_title: 'Stop the <span class="grad">Token Snowball</span> in AI Coding',
+        hero_desc: "AI coding assistants read entire files blindly, ballooning context history and inflating API costs by 500%. SaveToken runs locally on your PC, intercepting queries for Cline Desktop, Cline Extension, Antigravity, Visual Studio Code, OpenCode, and dozens of other compatible IDEs & extensions through an intelligent proxy, live structural code map, and terminal filters.",
+        btn_download_win: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#38BDF8" aria-hidden="true" style="flex-shrink:0;"><path d="M3 4.5L11 3.3V11.2H3V4.5ZM12.2 3.1L21 1.8V11.2H12.2V3.1ZM3 12.4H11V20.5L3 19.3V12.4ZM12.2 12.4H21V22.2L12.2 20.8V12.4Z"/></svg> Download for Windows (.exe)',
+        btn_download_linux: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="vertical-align:-3px; margin-right:6px;" xmlns="http://www.w3.org/2000/svg"><path d="M7.8 10.2C5.2 11.2 3.2 13.8 2.8 16.2C2.6 17.2 3.5 17.6 4.4 16.8C5.6 15.8 6.8 14.3 7.6 13Z" fill="#F8FAFC"/><path d="M16.2 10.2C18.8 11.2 20.8 13.8 21.2 16.2C21.4 17.2 20.5 17.6 19.6 16.8C18.4 15.8 17.2 14.3 16.4 13Z" fill="#F8FAFC"/><path d="M12 2C9.6 2 8.2 3.8 8.2 6.5C8.2 8.4 6.8 11 6.8 14.5C6.8 17.8 8.6 20 12 20C15.4 20 17.2 17.8 17.2 14.5C17.2 11 15.8 8.4 15.8 6.5C15.8 3.8 14.4 2 12 2Z" fill="#94A3B8"/><path d="M12 9.5C9.9 9.5 8.7 11.8 8.7 15C8.7 17.8 9.9 19.5 12 19.5C14.1 19.5 15.3 17.8 15.3 15C15.3 11.8 14.1 9.5 12 9.5Z" fill="#FFFFFF"/><circle cx="10.6" cy="6" r="1.1" fill="#0F172A"/><circle cx="13.4" cy="6" r="1.1" fill="#0F172A"/><path d="M10.1 7.8L12 9.4L13.9 7.8C13.2 7.3 10.8 7.3 10.1 7.8Z" fill="#F59E0B"/><ellipse cx="9.2" cy="20.4" rx="2.3" ry="1.2" fill="#F59E0B"/><ellipse cx="14.8" cy="20.4" rx="2.3" ry="1.2" fill="#F59E0B"/></svg> Linux Ubuntu (Coming Soon)',
+        btn_buy_top: "🔑 Request a free key",
+        hero_subtext: "7-Day Full Free Trial included • Windows v1.0.0 Live • Linux Coming Soon • 100% Offline",
+        snow_title: 'The "Token Snowball Effect" Explained',
+        snow_subtitle: "Why small tasks end up costing thousands of tokens on codebases with more than 10-20 files.",
+        bad_badge: "WITHOUT SAVETOKEN (BLIND SEARCH)",
+        bad_h3: "Accumulative Context Explosion",
+        bad_p: "The AI agent executes wide grep/ls commands, reading 4-5 full files (60,000 to 100,000 tokens) in turn 1. Those tokens stay in the chat transcript. Turn 2 resends all 80k tokens. By turn 8, over 500k tokens are billed and the model suffers attention dilution (\"Lost in the Middle\").",
+        t_turn1: "Turn 1 (5 full files read):",
+        t_turn2: "Turn 2 (History repeated):",
+        t_turn5: "Turn 5 (Accumulated history):",
+        t_total_bad: "Total Session Cost:",
+        good_badge: "WITH SAVETOKEN ACTIVE",
+        good_h3: "Surgical Code Targeting",
+        good_p: "The AI queries the real-time local code map (<0.1s). It discovers the exact symbol line numbers (e.g. L137, L160). It reads ONLY 40 lines around the target. Context history stays microscopic (<12,000 tokens), API streaming latency drops to instant, and hallucinations are mathematically minimized.",
+        t_turn1_good: "Turn 1 (Code map lookup + 40 lines):",
+        t_turn2_good: "Turn 2 (Targeted patch):",
+        t_turn5_good: "Turn 5 (Compact transcript):",
+        t_total_good: "Total Session Cost:",
+        pillars_title: "The 4 Pillars of SaveToken",
+        pillars_subtitle: "SaveToken is modular: it automatically activates every optimization layer supported by your editor (context compression, real-time project map, terminal output filter, and safety guardrails). Most savings happen upstream across all supported IDEs, while the local proxy compresses traffic on OpenAI-compatible (/v1) clients.",
+        p1_title: "1. Local Proxy & Lossless Compression",
+        p1_desc: "Standard OpenAI-compatible (/v1) endpoint on port 8786 with context compression for editors supporting custom API endpoints (e.g. Cline Desktop, Cline Extension, Visual Studio Code, OpenCode, and other compatible clients).",
+        p2_title: "2. Terminal Output Filter",
+        p2_desc: "Intercepts bash and PowerShell execution. Strips redundant terminal outputs before they poison the chat transcript, saving up to 70% on tool calls.",
+        p3_title: "3. Active AI Direction & Workspace Guardian",
+        p3_desc: "Directs the AI along strict execution rails before prompts are built: forbids blind full-file reads, enforces surgical line-range inspections, stops repetitive tool loops, and blocks destructive file wipes.",
+        p4_title: "4. Real-Time Structural Code Map",
+        p4_desc: "Maintains a real-time structural map of classes, functions, and cross-references. Updates instantly on file save with intelligent debounce.",
+        quick_title: "Quick Start in 3 Steps",
+        quick_subtitle: "Zero complex dependencies. Works alongside your existing developer tools.",
+        step1_title: "Download & Launch",
+        step1_desc: "Run SaveToken. Zero installation needed. The app minimizes to your system tray.",
+        step1_code: "SaveToken.exe (Windows)<br>Linux Ubuntu (Coming Soon)",
+        step2_title: "Select Workspace",
+        step2_desc: "Choose your project folder in the dashboard. SaveToken sets up the code map and editor integration automatically.",
+        step2_code: "Dashboard ➔ Select Folder (Auto-Detect)",
+        step3_title: "Point Your IDE",
+        step3_desc: "In editors that support a custom OpenAI-compatible Base URL (e.g. Cline Desktop, Cline Extension, Visual Studio Code, OpenCode...), set the Base URL to SaveToken:",
+        notice_title: "First-run notes:",
+        notice_win: "• <strong>Windows SmartScreen:</strong> As an independent standalone utility without a costly corporate EV certificate, Windows may show <em>\"Windows protected your PC\"</em>. Click <strong>\"More info\" ➔ \"Run anyway\"</strong>.",
+        notice_linux: "• <strong>Linux Ubuntu:</strong> Native standalone build is currently in final testing (<em>Coming Soon</em>).",
+        footer_copy: "&copy; 2026 SmartSoft Dev Studio &bull; Independent Software Project &bull; Support: <a href=\"mailto:smartsoft.dev.studio@gmail.com\">smartsoft.dev.studio@gmail.com</a>",
+        f_buy: "Request free key",
+        f_privacy: "Privacy",
+        f_website: "Official Site"
+      },
+      it: {
+        nav_snowball: "Effetto Valanga",
+        nav_pillars: "Architettura",
+        nav_quickstart: "Avvio Rapido",
+        nav_license: "Licenza",
+        hero_pill: "🛡️ Ottimizzatore Token AI Universale • Offline e Sicuro",
+        hero_title: 'Ferma l\'<span class="grad">Effetto Valanga</span> dei Token nel Coding AI',
+        hero_desc: "Gli assistenti AI leggono interi file alla cieca, gonfiando la cronologia di contesto e moltiplicando i costi API del 500%. SaveToken agisce localmente sul tuo PC intercettando le query per Cline Desktop, Cline Estensione, Antigravity, Visual Studio Code, OpenCode e decine di altri editor ed estensioni compatibili con proxy intelligente, mappa del codice in tempo reale e filtri terminale.",
+        btn_download_win: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#38BDF8" aria-hidden="true" style="flex-shrink:0;"><path d="M3 4.5L11 3.3V11.2H3V4.5ZM12.2 3.1L21 1.8V11.2H12.2V3.1ZM3 12.4H11V20.5L3 19.3V12.4ZM12.2 12.4H21V22.2L12.2 20.8V12.4Z"/></svg> Scarica per Windows (.exe)',
+        btn_download_linux: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="vertical-align:-3px; margin-right:6px;" xmlns="http://www.w3.org/2000/svg"><path d="M7.8 10.2C5.2 11.2 3.2 13.8 2.8 16.2C2.6 17.2 3.5 17.6 4.4 16.8C5.6 15.8 6.8 14.3 7.6 13Z" fill="#F8FAFC"/><path d="M16.2 10.2C18.8 11.2 20.8 13.8 21.2 16.2C21.4 17.2 20.5 17.6 19.6 16.8C18.4 15.8 17.2 14.3 16.4 13Z" fill="#F8FAFC"/><path d="M12 2C9.6 2 8.2 3.8 8.2 6.5C8.2 8.4 6.8 11 6.8 14.5C6.8 17.8 8.6 20 12 20C15.4 20 17.2 17.8 17.2 14.5C17.2 11 15.8 8.4 15.8 6.5C15.8 3.8 14.4 2 12 2Z" fill="#94A3B8"/><path d="M12 9.5C9.9 9.5 8.7 11.8 8.7 15C8.7 17.8 9.9 19.5 12 19.5C14.1 19.5 15.3 17.8 15.3 15C15.3 11.8 14.1 9.5 12 9.5Z" fill="#FFFFFF"/><circle cx="10.6" cy="6" r="1.1" fill="#0F172A"/><circle cx="13.4" cy="6" r="1.1" fill="#0F172A"/><path d="M10.1 7.8L12 9.4L13.9 7.8C13.2 7.3 10.8 7.3 10.1 7.8Z" fill="#F59E0B"/><ellipse cx="9.2" cy="20.4" rx="2.3" ry="1.2" fill="#F59E0B"/><ellipse cx="14.8" cy="20.4" rx="2.3" ry="1.2" fill="#F59E0B"/></svg> Linux Ubuntu (In Arrivo)',
+        btn_buy_top: "🔑 Richiedi una chiave gratuita",
+        hero_subtext: "Prova gratuita di 7 giorni inclusa • Windows v1.0.0 Attivo • Linux In Arrivo • 100% Offline",
+        snow_title: "L'Effetto Valanga dei Token Spiegato",
+        snow_subtitle: "Perché piccoli task finiscono per costare decine di migliaia di token su codebase con più di 10-20 file.",
+        bad_badge: "SENZA SAVETOKEN (RICERCA CIECA)",
+        bad_h3: "Esplosione Cumulativa del Contesto",
+        bad_p: "L'agente AI lancia grep e letture ampie, scaricando 4-5 file interi (da 60.000 a 100.000 token) al turno 1. Quei token rimangono per sempre nella chat. Al turno 2 la cronologia viene rispedita per intero. Al turno 8 hai bruciato oltre 500k token e l'AI soffre di amnesia selettiva (\"Lost in the Middle\").",
+        t_turn1: "Turno 1 (5 file interi letti):",
+        t_turn2: "Turno 2 (Cronologia ripetuta):",
+        t_turn5: "Turno 5 (Cronologia accumulata):",
+        t_total_bad: "Costo Totale Sessione:",
+        good_badge: "CON SAVETOKEN ATTIVO",
+        good_h3: "Targeting Chirurgico del Codice",
+        good_p: "L'AI interroga la mappa locale del codice in tempo reale (<0.1s). Identifica subito i numeri di riga esatti dei simboli (es. L137, L160). Legge SOLO 40 righe attorno al target. La cronologia resta microscopica (<12.000 token), la latenza API crolla a zero e le allucinazioni vengono eliminate alla radice.",
+        t_turn1_good: "Turno 1 (Ricerca mirata + 40 righe):",
+        t_turn2_good: "Turno 2 (Modifica mirata):",
+        t_turn5_good: "Turno 5 (Cronologia compatta):",
+        t_total_good: "Costo Totale Sessione:",
+        pillars_title: "I 4 Pilastri di SaveToken",
+        pillars_subtitle: "SaveToken è modulare: attiva in automatico tutti i livelli di ottimizzazione supportati dal singolo editor (compressione contesto, mappa progetto in tempo reale, filtro output terminale e protezioni di sicurezza). Gran parte del risparmio avviene a monte su tutti gli IDE supportati, mentre il proxy locale comprime il traffico sui client OpenAI-compatible (/v1).",
+        p1_title: "1. Proxy Locale & Compressione Lossless",
+        p1_desc: "Endpoint standard OpenAI-compatible (/v1) su porta 8786 con compressione del contesto per gli editor che supportano endpoint API personalizzati (es. Cline Desktop, Cline Estensione, Visual Studio Code, OpenCode e altri client compatibili).",
+        p2_title: "2. Filtro Output Terminale",
+        p2_desc: "Intercetta i comandi bash e PowerShell. Elimina output ridondanti prima che inquinino la chat, risparmiando fino al 70% sui tool terminali.",
+        p3_title: "3. Guida Attiva dell'AI & Guardiano Workspace",
+        p3_desc: "Dirige l'AI su binari di esecuzione rigorosi prima che il prompt venga generato: vieta letture cieche di file interi, impone ispezioni chirurgiche per righe, ferma i loop ripetitivi e blocca cancellazioni distruttive.",
+        p4_title: "4. Mappa Strutturale del Codice in Tempo Reale",
+        p4_desc: "Mantiene in memoria una mappa strutturale di classi, funzioni e riferimenti incrociati. Si aggiorna all'istante al salvataggio con debounce intelligente.",
+        quick_title: "Avvio Rapido in 3 Passi",
+        quick_subtitle: "Zero configurazioni complesse. Lavora in parallelo con i tuoi editor attuali.",
+        step1_title: "Scarica e Avvia",
+        step1_desc: "Esegui SaveToken. Nessuna installazione complessa. L'app si riduce nella barra delle applicazioni.",
+        step1_code: "SaveToken.exe (Windows)<br>Linux Ubuntu (In Arrivo)",
+        step2_title: "Seleziona Progetto",
+        step2_desc: "Scegli la cartella di lavoro nella dashboard. SaveToken attiva automaticamente mappa del codice e integrazione editor.",
+        step2_code: "Dashboard ➔ Seleziona Cartella (Rilevamento Auto)",
+        step3_title: "Configura il tuo IDE",
+        step3_desc: "Negli editor che supportano un Base URL OpenAI-compatible personalizzato (es. Cline Desktop, Cline Estensione, Visual Studio Code, OpenCode...), imposta il Base URL su SaveToken:",
+        notice_title: "Note per il primo avvio:",
+        notice_win: "• <strong>Windows SmartScreen:</strong> Essendo un binario nuovo di uno studio indipendente senza un costoso certificato aziendale EV, Windows può mostrare <em>\"PC protetto da Windows\"</em>. Clicca su <strong>\"Ulteriori informazioni\" ➔ \"Esegui comunque\"</strong>.",
+        notice_linux: "• <strong>Linux Ubuntu:</strong> La versione standalone nativa è in fase finale di test (<em>In Arrivo</em>).",
+        footer_copy: "&copy; 2026 SmartSoft Dev Studio &bull; Independent Software Project &bull; Support: <a href=\"mailto:smartsoft.dev.studio@gmail.com\">smartsoft.dev.studio@gmail.com</a>",
+        f_buy: "Richiedi chiave gratuita",
+        f_privacy: "Privacy",
+        f_website: "Sito Ufficiale"
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('savetoken_lang', lang);
+      document.documentElement.lang = lang;
+      
+      const elements = document.querySelectorAll('[data-i18n]');
+      elements.forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) {
+          el.innerHTML = i18n[lang][key];
+        }
+      });
+
+      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+      document.getElementById('lang-it').classList.toggle('active', lang === 'it');
+    }
+
+    function toggleLanguage() {
+      setLanguage(currentLang === 'en' ? 'it' : 'en');
+    }
+
+    // Auto-detect browser language or read stored preference
+    document.addEventListener('DOMContentLoaded', () => {
+      const stored = localStorage.getItem('savetoken_lang');
+      if (stored && (stored === 'it' || stored === 'en')) {
+        setLanguage(stored);
+      } else {
+        const browserLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+        if (browserLang.startsWith('it')) {
+          setLanguage('it');
+        } else {
+          setLanguage('en');
+        }
+      }
+    });
+  </script>
+  <script src="net.js" defer></script>
+</body>
+</html>

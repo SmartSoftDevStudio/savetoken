@@ -1,0 +1,28 @@
+SMARTSOFT DEV STUDIO — END USER LICENSE AGREEMENT (EULA)
+
+Copyright (c) 2026 SmartSoft Dev Studio. All rights reserved.
+
+This End User License Agreement ("EULA") is a legal agreement between you (either an individual or a single entity) and SmartSoft Dev Studio ("Author") for the software product SaveToken ("Software"), including executable components, documentation, and associated files.
+
+1. GRANT OF LICENSE
+SaveToken includes an initial 7-day Free Trial with full features. Upon entering a valid cryptographic license key, SmartSoft Dev Studio grants the user a personal, non-exclusive, non-transferable license to install and use SaveToken on up to two (2) computer systems (e.g. Dual-Boot partitions on the same hardware, or a primary desktop and laptop) tied to the registered Installation Hardware ID, strictly for the validity period encoded inside the cryptographic key (e.g. 30 days or 365 days), with zero automatic renewals.
+
+2. RESTRICTIONS
+You may not:
+(a) Reverse engineer, decompile, disassemble, or derive source code from the compiled binary executables;
+(b) Sub-license, rent, lease, distribute, or resell the Software or any generated license keys;
+(c) Modify or bypass the cryptographic validation mechanisms or hardware anchor protections.
+
+3. DISCLAIMER OF WARRANTIES ("AS-IS")
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE SOFTWARE IS WITH THE USER.
+
+4. LIMITATION OF LIABILITY
+IN NO EVENT SHALL SMARTSOFT DEV STUDIO, ITS DEVELOPERS, OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+5. TERMINATION
+Without prejudice to any other rights, SmartSoft Dev Studio may terminate this license agreement if you fail to comply with the terms and conditions outlined herein. When the validity date encoded in the license key expires, SaveToken optimization features are suspended until a new valid license key is entered.
+
+SmartSoft Dev Studio — Independent Software Project
+Email: smartsoft.dev.studio@gmail.com
+Website: https://smartsoftdevstudio.github.io/savetoken/
+Repository: https://github.com/SmartSoftDevStudio/savetoken
